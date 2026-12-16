@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Webs para bandas · V-Sense</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/oswald@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/600.css">
+<style>
+:root{--bg:#0e0e10;--card:#17171a;--line:#2c2c31;--ink:#f3efe8;--text:#cfcac2;--muted:#8d8880;--acc:#d63a2f;--acc-soft:#2a1513;--ok:#3fbf7f;--err:#ff6b5e;
+--head:"Oswald",Impact,sans-serif;--body:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 var(--body)}
+a{color:var(--ink)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:6px}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+.demo{background:#2b2410;color:#f1d48a;text-align:center;font-size:.88rem;padding:8px 12px}
+header{padding:46px 0 26px;border-bottom:1px solid var(--line);margin-bottom:28px;background:radial-gradient(ellipse at 20% 0%,#2a1210 0%,transparent 60%)}
+.kicker{font:600 .78rem/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--acc)}
+h1{font:600 clamp(2.2rem,7vw,3.4rem)/1 var(--head);text-transform:uppercase;letter-spacing:.01em;color:var(--ink);margin:12px 0 14px}
+.intro{max-width:58ch;margin:0;color:var(--text)}
+.pasos{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;padding:0;list-style:none}
+.pasos li{font-size:.85rem;border:1px solid var(--line);border-radius:999px;padding:5px 12px;color:var(--muted)}
+.pasos b{color:var(--ink)}
+fieldset{border:1px solid var(--line);background:var(--card);border-radius:18px;padding:22px 20px 24px;margin:0 0 18px}
+legend{float:left;width:100%;padding:0;margin:0 0 4px;font:600 1.45rem/1.15 var(--head);text-transform:uppercase;letter-spacing:.02em;color:var(--ink)}
+legend .n{color:var(--acc);margin-right:8px}
+legend+*{clear:both}
+.sub{color:var(--muted);margin:0 0 4px;font-size:.95rem}
+.campo{margin-top:16px}
+.campo>label,.campo>.lbl{display:block;font-weight:600;color:var(--ink)}
+.req::after{content:" *";color:var(--acc)}
+.ayuda{display:block;color:var(--muted);font-size:.88rem;font-weight:400;margin-top:2px}
+input[type=text],input[type=email],input[type=url],input[type=tel],input[type=number],select,textarea{width:100%;margin-top:8px;font:inherit;color:var(--ink);background:#0f0f11;border:1px solid var(--line);border-radius:10px;padding:11px 13px}
+textarea{min-height:110px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--acc);outline:none}
+::placeholder{color:#5d5952}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tres{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+@media(max-width:560px){.dos,.tres{grid-template-columns:1fr}}
+.opciones{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.opciones label{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer;font-weight:600;font-size:.95rem}
+.opciones input{accent-color:var(--acc);margin:0}
+.opciones label:has(input:checked){border-color:var(--acc);background:var(--acc-soft);color:var(--ink)}
+/* Subida */
+.zona{margin-top:10px;border:1px dashed #4a4a52;background:#111114;border-radius:14px;padding:18px;text-align:center;cursor:pointer;transition:border-color .15s}
+.zona:hover,.zona.drag{border-color:var(--acc)}
+.zona b{display:block;color:var(--ink);font-weight:600}
+.zona span{color:var(--muted);font-size:.88rem}
+.contador{margin-top:8px;font-size:.9rem;font-weight:600}
+.contador.ok{color:var(--ok)}.contador.falta{color:var(--muted)}
+.miniaturas{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px;margin-top:10px}
+.miniaturas:empty{display:none}
+.mini{position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;background:#222 center/cover}
+.mini.doc{display:grid;place-items:center;font-weight:600;color:var(--ink);font-size:.8rem;text-align:center;padding:6px}
+.mini img{width:100%;height:100%;object-fit:cover}
+.mini.logo img{object-fit:contain;padding:8px;background:repeating-conic-gradient(#2a2a2e 0 25%,#1d1d20 0 50%) 0 0/16px 16px}
+.mini .nom{position:absolute;inset:auto 0 0 0;font-size:.68rem;padding:3px 5px;background:rgba(0,0,0,.7);color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini button{position:absolute;top:4px;right:4px;width:26px;height:26px;border-radius:50%;border:0;background:rgba(0,0,0,.75);color:#fff;cursor:pointer}
+/* Integrantes */
+.integrante{border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:12px;position:relative;background:#121215}
+.integrante .quitar{position:absolute;top:10px;right:10px;background:none;border:0;color:var(--muted);cursor:pointer;font-size:.85rem}
+.integrante .quitar:hover{color:var(--err)}
+.integrante h4{margin:0;font:600 1rem/1 var(--head);text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.integrante .campo{margin-top:10px}
+.btn-sec{margin-top:12px;background:none;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:9px 16px;font:600 .92rem var(--body);cursor:pointer}
+.btn-sec:hover{border-color:var(--acc)}
+/* Paletas */
+.paletas{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:10px}
+.paleta{border:1px solid var(--line);border-radius:14px;padding:10px;cursor:pointer;display:block}
+.paleta input{position:absolute;opacity:0;pointer-events:none}
+.paleta .sw{display:flex;height:42px;border-radius:8px;overflow:hidden}
+.paleta .sw i{flex:1}
+.paleta .sw i:first-child{flex:2.2}
+.paleta b{display:block;margin-top:8px;font-size:.92rem;color:var(--ink)}
+.paleta span{font-size:.8rem;color:var(--muted)}
+.paleta:has(input:checked){border-color:var(--acc);box-shadow:0 0 0 1px var(--acc) inset}
+.paleta.auto .sw{background:repeating-linear-gradient(45deg,#26262b 0 8px,#1b1b1f 8px 16px);display:grid;place-items:center;color:var(--muted);font-size:.8rem}
+/* Opcional */
+details{border:1px solid var(--line);background:var(--card);border-radius:18px;margin:0 0 18px}
+details summary{cursor:pointer;padding:20px;list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:center}
+details summary::-webkit-details-marker{display:none}
+details summary b{font:600 1.45rem/1.15 var(--head);text-transform:uppercase;letter-spacing:.02em;color:var(--ink)}
+details summary b .n{color:var(--acc);margin-right:8px}
+details summary em{font-style:normal;font-size:.75rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--line);border-radius:999px;padding:4px 10px;color:var(--muted);white-space:nowrap}
+details summary::after{content:"+";font:400 1.6rem/1 var(--body);color:var(--acc)}
+details[open] summary::after{content:"–"}
+details .cuerpo{padding:0 20px 24px}
+.check{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:.93rem}
+.check input{width:20px;height:20px;margin-top:2px;accent-color:var(--acc);flex:none}
+.enviar{width:100%;border:0;border-radius:999px;padding:17px 22px;font:600 1.2rem/1 var(--head);text-transform:uppercase;letter-spacing:.06em;background:var(--acc);color:#fff;cursor:pointer;margin:8px 0 10px}
+.enviar:hover{filter:brightness(1.08)}
+.errores{display:none;background:#2a1311;color:var(--err);border:1px solid #5a221d;border-radius:12px;padding:12px 16px;font-weight:600;margin-bottom:12px}
+.errores.si{display:block}
+.campo.mal input,.campo.mal select,.campo.mal textarea,.campo.mal .zona{border-color:var(--err)}
+.campo.mal .opciones label{border-color:var(--err)}
+.check.mal span{color:var(--err)}
+.nota{color:var(--muted);text-align:center;font-size:.88rem;margin:0 0 50px}
+.gracias{display:none;border:1px solid var(--line);background:var(--card);border-radius:18px;padding:40px 24px;text-align:center;margin:0 0 60px}
+.gracias.si{display:block}
+.gracias h2{font:600 2rem/1.05 var(--head);text-transform:uppercase;color:var(--ink);margin:0 0 12px}
+.gracias p{max-width:50ch;margin:0 auto 10px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+
+.hero{padding:56px 0 52px;border-bottom:1px solid var(--line);background:radial-gradient(ellipse at 15% 0%,#2a1210 0%,transparent 55%)}
+.hero-in{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center;max-width:1120px}
+@media(max-width:860px){.hero-in{grid-template-columns:1fr}}
+.ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.cta{display:inline-block;background:var(--acc);color:#fff;text-decoration:none;font:600 1.05rem/1 var(--head);text-transform:uppercase;letter-spacing:.06em;padding:15px 24px;border-radius:999px}
+.cta.sec{background:none;border:1px solid var(--line);color:var(--ink)}
+.cta:hover{filter:brightness(1.1)}
+.mock{display:block;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#0b0b0d;box-shadow:0 30px 60px rgba(0,0,0,.5);text-decoration:none;transform:rotate(1.2deg);transition:transform .25s}
+.mock:hover{transform:rotate(0) scale(1.01)}
+.mock .bar{display:flex;align-items:center;gap:6px;padding:9px 12px;background:#1b1b1f;border-bottom:1px solid var(--line)}
+.mock .bar i{width:9px;height:9px;border-radius:50%;background:#3a3a40}
+.mock .bar span{margin-left:10px;font-size:.78rem;color:var(--muted);background:#111114;border-radius:6px;padding:3px 10px;flex:1}
+.mock .pant{position:relative;display:block;aspect-ratio:3/2}
+.mock .pant>img:first-child{width:100%;height:100%;object-fit:cover;display:block}
+.mock .sombra{position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.75),transparent 55%)}
+.mock .lg{position:absolute;left:5%;bottom:9%;width:42%;height:auto}
+.mock .mini-nav{position:absolute;top:5%;right:4%;display:flex;gap:6px}
+.mock .mini-nav b{width:26px;height:4px;border-radius:2px;background:rgba(255,255,255,.55)}
+.blk{padding:56px 0}
+.blk.alt{background:#121215;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.blk .wrap{max-width:1120px}
+.h2{font:600 clamp(1.7rem,4.5vw,2.4rem)/1.05 var(--head);text-transform:uppercase;color:var(--ink);margin:0 0 10px}
+.lead{color:var(--muted);margin:0 0 6px;max-width:60ch;font-size:1.05rem}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
+@media(max-width:860px){.cards{grid-template-columns:1fr 1fr}}@media(max-width:560px){.cards{grid-template-columns:1fr}}
+.card{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:20px}
+.card b{display:block;font:600 1.15rem/1.2 var(--head);text-transform:uppercase;letter-spacing:.02em;color:var(--ink);margin-bottom:6px}
+.card span{font-size:.95rem}
+.dos-col{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+@media(max-width:860px){.dos-col{grid-template-columns:1fr}}
+.incluye{list-style:none;padding:0;margin:18px 0 0}
+.incluye li{padding:9px 0 9px 28px;border-bottom:1px solid var(--line);position:relative}
+.incluye li::before{content:"";position:absolute;left:4px;top:17px;width:10px;height:10px;background:var(--acc);border-radius:2px;transform:rotate(45deg)}
+.pasos-v{list-style:none;padding:0;margin:18px 0 0;counter-reset:p}
+.pasos-v li{counter-increment:p;position:relative;padding:0 0 22px 56px}
+.pasos-v li::before{content:counter(p,decimal-leading-zero);position:absolute;left:0;top:-4px;font:600 1.8rem/1 var(--head);color:var(--acc)}
+.pasos-v b{display:block;color:var(--ink);font-size:1.05rem}
+.pasos-v span{color:var(--muted);font-size:.95rem}
+.faq{margin-top:20px;max-width:780px}
+.faq details{background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;margin:0}
+.faq summary{padding:16px 0;font-weight:600;color:var(--ink);font-size:1.05rem}
+.faq summary::after{font-size:1.4rem}
+.faq p{margin:0 0 18px;color:var(--text)}
+.form-intro{padding:56px 0 10px;border-top:1px solid var(--line)}
+.form-intro .wrap{max-width:760px}
+body{overflow-x:clip}
+.pie{text-align:center;color:var(--muted);font-size:.85rem;padding:0 0 40px}
+.pie a{color:var(--muted)}
+.progreso{margin:0 0 12px}.progreso .barra{height:8px;background:#26262b;border-radius:99px;overflow:hidden}.progreso i{display:block;height:100%;width:0;background:var(--acc);transition:width .3s}.progreso span{display:block;margin-top:6px;font-size:.9rem;color:var(--muted)}
+.enviar:disabled{opacity:.6;cursor:wait}
+</style>
+</head>
+<body>
+<div class="demo" hidden>Vista previa: el formulario todavía no envía datos.</div>
+<header class="hero">
+  <div class="wrap hero-in">
+    <div>
+      <div class="kicker">Webs para bandas · por V-Sense</div>
+      <h1>Su press kit en un link</h1>
+      <p class="intro">Una página propia para la banda, pensada para quien los contrata: productores, locales, festivales y prensa. Su música, videos, fotos, shows y contacto de booking, todo en un solo lugar y con su propio dominio.</p>
+      <div class="ctas"><a class="cta" href="#formulario">Quiero mi página</a><a class="cta sec" href="https://mandrilia.cl" target="_blank" rel="noopener">Ver un ejemplo</a></div>
+    </div>
+    <a class="mock" href="https://mandrilia.cl" target="_blank" rel="noopener" aria-label="Ver mandrilia.cl, página de ejemplo">
+      <span class="bar"><i></i><i></i><i></i><span>mandrilia.cl</span></span>
+      <span class="pant"><img src="img/ej-hero.jpg" alt="Página de la banda Mandrilia"><span class="sombra"></span><img class="lg" src="img/ej-logo.png" alt=""><span class="mini-nav"><b></b><b></b><b></b><b></b></span></span>
+    </a>
+  </div>
+</header>
+
+<section class="blk">
+  <div class="wrap">
+    <h2 class="h2">¿Para qué una web si ya tenemos Instagram?</h2>
+    <p class="lead">Las redes son para los fans. La web es para quien decide si la banda toca o no.</p>
+    <div class="cards">
+      <div class="card"><b>Conseguir fechas</b><span>Cuando un productor evalúa a la banda, encuentra todo ordenado: música, videos, fotos en alta, bio y contacto. Sin hacer scroll en Instagram.</span></div>
+      <div class="card"><b>Prensa y booking</b><span>Fotos y bio para descargar, rider técnico y un correo de contrataciones con su dominio, sin publicar su correo personal.</span></div>
+      <div class="card"><b>El link de la bio</b><span>Reemplaza al Linktree con una página propia que muestra discografía, videos y próximas fechas.</span></div>
+      <div class="card"><b>Aparecer en Google</b><span>Cuando alguien busca el nombre de la banda, aparece su página y no un perfil perdido.</span></div>
+      <div class="card"><b>Postular a fondos y festivales</b><span>Un link serio con todos sus antecedentes para los formularios que lo piden.</span></div>
+      <div class="card"><b>Es de ustedes</b><span>Si el algoritmo los esconde o se cae una cuenta, la página y el dominio siguen siendo suyos.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="blk alt">
+  <div class="wrap dos-col">
+    <div>
+      <h2 class="h2">Qué incluye</h2>
+      <ul class="incluye">
+        <li>Portada con su foto, logo y frase</li>
+        <li>Bio e integrantes con sus influencias</li>
+        <li>Discografía con enlaces a Spotify y otras plataformas</li>
+        <li>Videos de YouTube que se ven en la misma página</li>
+        <li>Galería de fotos</li>
+        <li>Shows: próximas fechas y las que ya hicieron</li>
+        <li>Sección de prensa y booking con material para descargar</li>
+        <li>Correo tipo booking@tubanda.cl, protegido contra spam</li>
+        <li>Sus colores y su logo, perfecta en celular</li>
+        <li>Alojamiento gratis, sin mensualidades</li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="h2">Cómo funciona</h2>
+      <ol class="pasos-v">
+        <li><b>Llenan el formulario</b><span>Con el material que tengan. Lo que falte lo mandan después.</span></li>
+        <li><b>Armamos la página</b><span>En 48 horas desde que recibimos el material.</span></li>
+        <li><b>La revisan</b><span>Les mandamos el link y nos piden los cambios.</span></li>
+        <li><b>La publicamos</b><span>Con su dominio .cl y su correo de booking.</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <h2 class="h2">Preguntas frecuentes</h2>
+    <div class="faq">
+      <details><summary>¿Cuánto cuesta?</summary><p>Escríbannos por mensaje directo y les contamos el valor. Es un pago único, sin mensualidades.</p></details>
+      <details><summary>¿Tenemos que comprar un dominio?</summary><p>Se recomienda. Un .cl se compra en NIC Chile, queda a nombre de la banda y cuesta unos $10.000 al año. Si no saben cómo, los ayudamos. También se puede partir sin dominio y agregarlo después.</p></details>
+      <details><summary>¿Hay que pagar alojamiento?</summary><p>No. La página queda alojada gratis en Cloudflare, sin mensualidades.</p></details>
+      <details><summary>¿Y si no tenemos bio ni fotos buenas?</summary><p>La bio la escribimos nosotros con las preguntas del formulario. Para las fotos, mándennos las mejores que tengan y elegimos las que mejor funcionen.</p></details>
+      <details><summary>¿Podemos actualizarla después?</summary><p>Sí. Cuando tengan una fecha nueva o un lanzamiento, nos escriben y la actualizamos.</p></details>
+      <details><summary>¿Cuánto se demora?</summary><p>48 horas desde que recibimos el material. Lo que más demora es la compra del dominio, que puede tardar hasta un día en activarse.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="blk form-intro" id="formulario">
+  <div class="wrap">
+    <div class="kicker">Formulario</div>
+    <h2 class="h2">Manden su material</h2>
+    <p class="lead">Lo marcado con <span style="color:var(--acc)">*</span> es lo mínimo para armar la página. Lo demás es opcional.</p>
+  </div>
+</section>
+
+<main class="wrap">
+<form id="f" novalidate>
+  <div class="hp" aria-hidden="true"><label>Sitio web <input name="sitio_web" tabindex="-1" autocomplete="off"></label></div>
+
+  <fieldset>
+    <legend><span class="n">01</span>La banda</legend>
+    <div class="dos">
+      <div class="campo"><label class="req" for="nombre">Nombre de la banda</label><input type="text" id="nombre" name="nombre" required maxlength="80"></div>
+      <div class="campo"><label class="req" for="ciudad">Ciudad</label><input type="text" id="ciudad" name="ciudad" required maxlength="80" placeholder="Santiago, Chile"></div>
+    </div>
+    <div class="dos">
+      <div class="campo"><label class="req" for="anio">Año de formación</label><input type="number" id="anio" name="anio" required min="1950" max="2027" placeholder="2020"></div>
+      <div class="campo"><label class="req" for="estilo">Estilo</label><input type="text" id="estilo" name="estilo" required maxlength="80" placeholder="Heavy, thrash y rock progresivo"></div>
+    </div>
+    <div class="campo"><label class="req" for="frase">La banda en una frase</label><span class="ayuda">Va en la portada de la página. Ej.: "Metal con crítica social desde el centro de Santiago".</span><input type="text" id="frase" name="frase" required maxlength="140"></div>
+    <div class="campo"><label for="bio">Bio</label><span class="ayuda">Si ya tienen una, péguenla aquí. Si no, la escribimos nosotros con las preguntas de la sección 08.</span><textarea id="bio" name="bio" maxlength="3000"></textarea></div>
+  </fieldset>
+
+  <fieldset>
+    <legend><span class="n">02</span>Logo y fotos</legend>
+    <div class="campo" data-subida="logo" data-min="1" data-max="1" data-tipos="imagen">
+      <span class="lbl req">Logo</span><span class="ayuda">Idealmente PNG con fondo transparente o SVG. Si solo tienen uno con fondo, igual sirve: se lo sacamos.</span>
+      <div class="zona" tabindex="0" role="button"><b>Subir logo</b><span>PNG, SVG o JPG</span></div>
+      <input type="file" hidden accept=".png,.svg,.jpg,.jpeg,.webp,image/*">
+      <div class="miniaturas"></div>
+    </div>
+    <div class="campo" data-subida="portada" data-min="1" data-max="1" data-tipos="imagen">
+      <span class="lbl req">Foto de portada</span><span class="ayuda">La foto principal de la banda, en la mejor calidad que tengan. Mejor si es horizontal.</span>
+      <div class="zona" tabindex="0" role="button"><b>Subir foto de portada</b><span>JPG o PNG, hasta 25 MB</span></div>
+      <input type="file" hidden accept="image/*">
+      <div class="miniaturas"></div>
+    </div>
+    <div class="campo" data-subida="galeria" data-min="3" data-max="15" data-tipos="imagen">
+      <span class="lbl req">Galería</span><span class="ayuda">Entre 3 y 15 fotos: sesiones, en vivo, ensayos. Estas también quedan para descargar en la sección de prensa.</span>
+      <div class="zona" tabindex="0" role="button"><b>Arrastra las fotos aquí o haz click</b><span>Puedes elegir varias a la vez</span></div>
+      <input type="file" hidden multiple accept="image/*">
+      <div class="contador falta"></div>
+      <div class="miniaturas"></div>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend><span class="n">03</span>Integrantes</legend>
+    <p class="sub">Nombre, instrumento y, si quieren, sus influencias. Las influencias le dan carácter a la página y ayudan a que los encuentren.</p>
+    <div id="integrantes"></div>
+    <button type="button" class="btn-sec" id="agregar">+ Agregar integrante</button>
+  </fieldset>
+
+  <fieldset>
+    <legend><span class="n">04</span>Música y videos</legend>
+    <div class="campo"><label class="req" for="spotify">Perfil de artista en Spotify</label><span class="ayuda">En Spotify: perfil de la banda, ··· y "Copiar enlace del artista".</span><input type="url" id="spotify" name="spotify" required placeholder="https://open.spotify.com/artist/..."></div>
+    <div class="campo"><label for="lanzamientos">Lanzamientos</label><span class="ayuda">Un link por línea, del más nuevo al más antiguo (singles, EP o discos). Las portadas las sacamos de ahí.</span><textarea id="lanzamientos" name="lanzamientos" placeholder="https://open.spotify.com/album/...&#10;https://open.spotify.com/album/..."></textarea></div>
+    <div class="dos">
+      <div class="campo"><label for="ytmusic">YouTube Music</label><input type="url" id="ytmusic" name="ytmusic" placeholder="https://music.youtube.com/..."></div>
+      <div class="campo"><label for="otras">Apple Music, Bandcamp u otra</label><input type="url" id="otras" name="otras" placeholder="https://..."></div>
+    </div>
+    <div class="campo"><label for="videos">Videos de YouTube</label><span class="ayuda">Un link por línea. El primero sale más grande en la página.</span><textarea id="videos" name="videos" placeholder="https://www.youtube.com/watch?v=..."></textarea></div>
+  </fieldset>
+
+  <fieldset>
+    <legend><span class="n">05</span>Shows</legend>
+    <div class="campo"><label for="proximos">Próximas fechas</label><span class="ayuda">Fecha, lugar, dirección y con quién tocan. Una por línea.</span><textarea id="proximos" name="proximos" placeholder="Sáb 12 dic 2026 · El Sótano, Lira 1847, Santiago · con Abel 22 y P.Ú.A."></textarea></div>
+    <div class="campo"><label for="pasados">Shows importantes que ya hicieron</label><span class="ayuda">Locales, festivales y bandas con las que compartieron escenario. Esto es lo que más miran los productores.</span><textarea id="pasados" name="pasados"></textarea></div>
+  </fieldset>
+
+  <fieldset>
+    <legend><span class="n">06</span>Contacto y redes</legend>
+    <div class="campo"><label class="req" for="email_booking">Correo para contrataciones</label><span class="ayuda">Si compran su dominio, les creamos uno tipo booking@tubanda.cl que llega a este correo. Así su correo personal no queda publicado.</span><input type="email" id="email_booking" name="email_booking" required></div>
+    <div class="dos">
+      <div class="campo"><label for="instagram">Instagram</label><input type="text" id="instagram" name="instagram" placeholder="@tubanda"></div>
+      <div class="campo"><label for="tiktok">TikTok</label><input type="text" id="tiktok" name="tiktok" placeholder="@tubanda"></div>
+    </div>
+    <div class="dos">
+      <div class="campo"><label for="youtube">Canal de YouTube</label><input type="text" id="youtube" name="youtube" placeholder="@tubanda"></div>
+      <div class="campo"><label for="facebook">Facebook</label><input type="text" id="facebook" name="facebook" placeholder="facebook.com/tubanda"></div>
+    </div>
+    <div class="campo"><label for="gmail">Correo de Google de la banda</label><span class="ayuda">Opcional. Con este correo les damos acceso a las estadísticas de su página en Google (cuántas veces aparecen y qué buscan para encontrarlos). Solo el correo: nunca les vamos a pedir la contraseña.</span><input type="email" id="gmail" name="gmail" placeholder="tubanda@gmail.com"></div>
+    <div class="campo"><span class="lbl">¿Por dónde prefieren que los contacten?</span>
+      <div class="opciones"><label><input type="radio" name="contacto_pref" value="Correo" checked> Correo</label><label><input type="radio" name="contacto_pref" value="Instagram"> Instagram</label><label><input type="radio" name="contacto_pref" value="Ambos"> Ambos</label></div>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend><span class="n">07</span>Colores y dominio</legend>
+    <div class="campo"><span class="lbl req">Paleta de colores</span><span class="ayuda">El fondo y el color de los botones. Si no saben, elegimos según su logo.</span>
+      <div class="paletas">
+        <label class="paleta"><input type="radio" name="paleta" value="Sangre"><span class="sw"><i style="background:#0e0e10"></i><i style="background:#d63a2f"></i><i style="background:#f3efe8"></i></span><b>Sangre</b><span>Negro y rojo</span></label>
+        <label class="paleta"><input type="radio" name="paleta" value="Acero"><span class="sw"><i style="background:#101418"></i><i style="background:#8fa3b3"></i><i style="background:#e8edf1"></i></span><b>Acero</b><span>Grafito y gris azul</span></label>
+        <label class="paleta"><input type="radio" name="paleta" value="Óxido"><span class="sw"><i style="background:#16120e"></i><i style="background:#c8742c"></i><i style="background:#efe4d2"></i></span><b>Óxido</b><span>Café y naranja</span></label>
+        <label class="paleta"><input type="radio" name="paleta" value="Neón"><span class="sw"><i style="background:#0b0b14"></i><i style="background:#39e0c8"></i><i style="background:#c04cf0"></i></span><b>Neón</b><span>Negro, cian y violeta</span></label>
+        <label class="paleta"><input type="radio" name="paleta" value="Bosque"><span class="sw"><i style="background:#0f1410"></i><i style="background:#7c9a4c"></i><i style="background:#e6e9dc"></i></span><b>Bosque</b><span>Verde oliva</span></label>
+        <label class="paleta"><input type="radio" name="paleta" value="Papel"><span class="sw"><i style="background:#f1ece2"></i><i style="background:#1d1d1d"></i><i style="background:#b8322a"></i></span><b>Papel</b><span>Fondo claro</span></label>
+        <label class="paleta auto"><input type="radio" name="paleta" value="Según el logo" checked><span class="sw">según el logo</span><b>Elíjanla ustedes</b><span>A partir de nuestro logo</span></label>
+      </div>
+    </div>
+    <div class="campo"><span class="lbl req">¿Tienen dominio?</span>
+      <div class="opciones">
+        <label><input type="radio" name="dominio_estado" value="Sí, ya lo tenemos" required> Sí, ya lo tenemos</label>
+        <label><input type="radio" name="dominio_estado" value="No, queremos ayuda para comprarlo"> No, ayúdennos a comprarlo</label>
+        <label><input type="radio" name="dominio_estado" value="Por ahora sin dominio"> Por ahora sin dominio</label>
+      </div>
+    </div>
+    <div class="campo"><label for="dominio">Dominio que tienen o que les gustaría</label><span class="ayuda">Ej.: tubanda.cl. Los .cl se compran en NIC Chile y cuestan unos $10.000 al año.</span><input type="text" id="dominio" name="dominio" placeholder="tubanda.cl"></div>
+  </fieldset>
+
+  <details>
+    <summary><b><span class="n">08</span>Cuéntennos de la banda</b><em>Opcional · recomendado</em></summary>
+    <div class="cuerpo">
+      <p class="sub">Con estas respuestas escribimos su bio y los textos de prensa. Respondan como si conversaran: nosotros lo ordenamos.</p>
+      <div class="campo"><label for="q_origen">¿Cómo se conocieron y cómo partió la banda?</label><textarea id="q_origen" name="q_origen"></textarea></div>
+      <div class="campo"><label for="q_nombre">¿Por qué se llaman así?</label><textarea id="q_nombre" name="q_nombre" style="min-height:80px"></textarea></div>
+      <div class="campo"><label for="q_letras">¿De qué hablan sus letras? ¿Hay temas que se repitan?</label><textarea id="q_letras" name="q_letras"></textarea></div>
+      <div class="campo"><label for="q_prensa">¿Han tenido prensa, entrevistas, radio o playlists?</label><span class="ayuda">Links, uno por línea.</span><textarea id="q_prensa" name="q_prensa" style="min-height:80px"></textarea></div>
+      <div class="campo"><label for="q_ahora">¿Qué están preparando ahora?</label><span class="ayuda">Disco, gira, videoclip…</span><textarea id="q_ahora" name="q_ahora" style="min-height:80px"></textarea></div>
+      <div class="campo"><label for="q_fechas">¿Qué tipo de fechas buscan?</label>
+        <div class="opciones">
+          <label><input type="checkbox" name="q_fechas" value="Locales y bares"> Locales y bares</label>
+          <label><input type="checkbox" name="q_fechas" value="Festivales"> Festivales</label>
+          <label><input type="checkbox" name="q_fechas" value="Regiones"> Regiones</label>
+          <label><input type="checkbox" name="q_fechas" value="Extranjero"> Extranjero</label>
+          <label><input type="checkbox" name="q_fechas" value="Eventos privados"> Eventos privados</label>
+        </div>
+      </div>
+      <div class="campo"><label for="q_parecido">¿Con qué bandas les gustaría que los compararan?</label><input type="text" id="q_parecido" name="q_parecido"></div>
+      <div class="campo"><label for="q_dato">Una anécdota o dato curioso de la banda</label><textarea id="q_dato" name="q_dato" style="min-height:80px"></textarea></div>
+    </div>
+  </details>
+
+  <details>
+    <summary><b><span class="n">09</span>Material técnico</b><em>Opcional</em></summary>
+    <div class="cuerpo">
+      <p class="sub">Quedan para descargar en la sección de booking. Si no los tienen, los podemos armar aparte.</p>
+      <div class="campo" data-subida="tecnico" data-min="0" data-max="4" data-tipos="doc">
+        <span class="lbl">Rider técnico y stage plot</span><span class="ayuda">PDF o imagen.</span>
+        <div class="zona" tabindex="0" role="button"><b>Subir archivos</b><span>PDF, JPG o PNG</span></div>
+        <input type="file" hidden multiple accept=".pdf,image/*">
+        <div class="miniaturas"></div>
+      </div>
+    </div>
+  </details>
+
+  <fieldset>
+    <legend><span class="n">10</span>Quién llena el formulario</legend>
+    <div class="dos">
+      <div class="campo"><label class="req" for="resp_nombre">Nombre</label><input type="text" id="resp_nombre" name="resp_nombre" required></div>
+      <div class="campo"><label class="req" for="resp_whatsapp">WhatsApp</label><input type="tel" id="resp_whatsapp" name="resp_whatsapp" required placeholder="+56 9 ..."></div>
+    </div>
+    <div class="campo"><label class="req" for="resp_email">Correo</label><span class="ayuda">Aquí te mandamos el link para revisar la página. No se publica.</span><input type="email" id="resp_email" name="resp_email" required></div>
+    <label class="check"><input type="checkbox" name="autorizacion" required><span>Tenemos los derechos de las fotos, el logo y la música que enviamos, y autorizamos usarlos en la página de la banda.</span></label>
+  </fieldset>
+
+  <div id="ts" style="margin:4px 0 12px"></div>
+  <div class="errores" role="alert"></div>
+  <div class="progreso" hidden><div class="barra"><i></i></div><span>Subiendo…</span></div>
+  <button class="enviar" type="submit">Enviar material</button>
+  <p class="nota">Si les falta algo, envíen lo que tengan. Lo demás lo pueden mandar después por correo.</p>
+</form>
+
+<div class="gracias" role="status">
+  <h2>¡Recibido!</h2>
+  <p>En las próximas 48 horas les mandamos el link para revisar la página por WhatsApp y correo.</p>
+  <p class="solo-demo" hidden style="color:var(--muted);font-size:.9rem">En esta vista previa no se envió nada.</p>
+</div>
+</main>
+<footer class="pie">Webs para bandas por <a href="https://v-sense.cl">V-Sense</a> · Santiago de Chile</footer>
+
+<script>
+(function(){
+const f=document.getElementById('f'), err=f.querySelector('.errores');
+const MAXB=25*1024*1024;
+// Subidas
+const subidas={};
+f.querySelectorAll('[data-subida]').forEach(c=>{
+  const k=c.dataset.subida, min=+c.dataset.min, max=+c.dataset.max, doc=c.dataset.tipos==='doc';
+  const zona=c.querySelector('.zona'), inp=c.querySelector('input[type=file]'), mins=c.querySelector('.miniaturas'), cont=c.querySelector('.contador');
+  let lista=[]; subidas[k]={get lista(){return lista},min,max,c};
+  const pintar=()=>{ if(cont){const n=lista.length; cont.className='contador '+(n>=min&&n<=max?'ok':'falta'); cont.textContent=n<min?`${n} de ${min} fotos mínimas`:n>max?`${n} fotos: el máximo es ${max}`:`${n} fotos ✓ (máximo ${max})`;}
+    zona.querySelector('b').textContent = max===1&&lista.length ? 'Cambiar archivo' : zona.dataset.t || zona.querySelector('b').textContent; };
+  zona.dataset.t=zona.querySelector('b').textContent;
+  const agregar=files=>{
+    const malos=[];
+    for(const file of files){
+      const img=/^image\//.test(file.type)||/\.(svg|png|jpe?g|webp|heic)$/i.test(file.name), pdf=/pdf/.test(file.type)||/\.pdf$/i.test(file.name);
+      if(!(img||(doc&&pdf))){malos.push(`${file.name}: formato no compatible`);continue}
+      if(file.size>MAXB){malos.push(`${file.name}: pesa más de 25 MB`);continue}
+      if(max===1){lista=[];mins.innerHTML=''}
+      if(lista.length>=max){malos.push(`Máximo ${max} archivos`);break}
+      const el=document.createElement('div'); el.className='mini'+(k==='logo'?' logo':'')+(pdf?' doc':'');
+      if(pdf) el.textContent='PDF'; else { const i=document.createElement('img'); i.alt=''; i.src=URL.createObjectURL(file); el.appendChild(i); }
+      const nom=document.createElement('span'); nom.className='nom'; nom.textContent=file.name; el.appendChild(nom);
+      const b=document.createElement('button'); b.type='button'; b.setAttribute('aria-label','Quitar'); b.textContent='×';
+      const item={file,el}; b.onclick=()=>{lista=lista.filter(x=>x!==item);el.remove();pintar()}; el.appendChild(b);
+      mins.appendChild(el); lista.push(item);
+    }
+    c.classList.remove('mal'); pintar(); if(malos.length) mostrar(malos.join(' · '));
+  };
+  zona.onclick=()=>inp.click();
+  zona.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();inp.click()}};
+  inp.onchange=()=>{agregar([...inp.files]);inp.value=''};
+  ['dragenter','dragover'].forEach(ev=>zona.addEventListener(ev,e=>{e.preventDefault();zona.classList.add('drag')}));
+  ['dragleave','drop'].forEach(ev=>zona.addEventListener(ev,e=>{e.preventDefault();zona.classList.remove('drag')}));
+  zona.addEventListener('drop',e=>agregar([...e.dataTransfer.files]));
+  pintar();
+});
+// Integrantes
+const box=document.getElementById('integrantes');
+const nuevo=()=>{
+  const n=box.children.length+1, d=document.createElement('div'); d.className='integrante';
+  d.innerHTML=`<h4>Integrante ${n}</h4><button type="button" class="quitar">Quitar</button>
+  <div class="dos"><div class="campo"><label class="req">Nombre</label><input type="text" name="int_nombre" required maxlength="80"></div>
+  <div class="campo"><label class="req">Instrumento</label><input type="text" name="int_instrumento" required maxlength="60" placeholder="Voz, guitarra, bajo…"></div></div>
+  <div class="campo"><label>Influencias</label><input type="text" name="int_influencias" maxlength="200" placeholder="Tres bandas o músicos que lo marcaron"></div>`;
+  d.querySelector('.quitar').onclick=()=>{ if(box.children.length>1){d.remove();renum()} };
+  box.appendChild(d); renum();
+};
+const renum=()=>[...box.children].forEach((d,i)=>{d.querySelector('h4').textContent='Integrante '+(i+1); d.querySelector('.quitar').hidden=box.children.length<2});
+document.getElementById('agregar').onclick=()=>{nuevo(); box.lastElementChild.querySelector('input').focus()};
+for(let i=0;i<4;i++) nuevo();
+
+// Envío real: si el servidor no responde (vista previa), queda en modo demostración.
+let demo=false, tsWidget=null;
+const enviarBtn=f.querySelector('.enviar'), prog=f.querySelector('.progreso'), barra=prog.querySelector('i'), progTxt=prog.querySelector('span');
+fetch('/api/config').then(r=>{if(!r.ok)throw 0;return r.json()}).then(c=>{
+  if(c.turnstile){const sc=document.createElement('script');sc.src='https://challenges.cloudflare.com/turnstile/v0/api.js?onload=tsListo&render=explicit';sc.async=true;
+    window.tsListo=()=>{tsWidget=turnstile.render('#ts',{sitekey:c.turnstile,theme:'dark',language:'es'})};document.head.appendChild(sc)}
+}).catch(()=>{demo=true;document.querySelector('.demo').hidden=false;document.querySelector('.solo-demo').hidden=false});
+const val=n=>{const el=f.elements[n];if(!el)return'';if(el instanceof RadioNodeList){const c=[...el].find(x=>x.checked);return c?c.value:''}return el.type==='checkbox'?(el.checked?'Sí':''):el.value.trim()};
+function juntar(){
+  const d={};
+  ['nombre','ciudad','anio','estilo','frase','bio','spotify','lanzamientos','ytmusic','otras','videos','proximos','pasados','email_booking','instagram','tiktok','youtube','facebook','gmail','contacto_pref','paleta','dominio_estado','dominio','q_origen','q_nombre','q_letras','q_prensa','q_ahora','q_parecido','q_dato','resp_nombre','resp_whatsapp','resp_email','autorizacion'].forEach(k=>d[k]=val(k));
+  d.integrantes=[...box.children].map(x=>({nombre:x.querySelector('[name=int_nombre]').value.trim(),instrumento:x.querySelector('[name=int_instrumento]').value.trim(),influencias:x.querySelector('[name=int_influencias]').value.trim()}));
+  d.q_fechas=[...f.querySelectorAll('[name=q_fechas]:checked')].map(x=>x.value);
+  return d;
+}
+const tipoDe=file=>file.type||({svg:'image/svg+xml',pdf:'application/pdf',heic:'image/heic',jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png',webp:'image/webp'})[(file.name.split('.').pop()||'').toLowerCase()]||'application/octet-stream';
+function gracias(){f.hidden=true;const g=document.querySelector('.gracias');g.classList.add('si');g.scrollIntoView({behavior:'smooth'})}
+async function enviar(){
+  if(demo){gracias();return}
+  enviarBtn.disabled=true;enviarBtn.textContent='Enviando…';prog.hidden=false;barra.style.width='3%';progTxt.textContent='Preparando…';
+  try{
+    const turn=tsWidget!=null&&window.turnstile?turnstile.getResponse(tsWidget):undefined;
+    let r=await fetch('/api/pedido/iniciar',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({datos:juntar(),sitio_web:f.elements.sitio_web.value,turnstile:turn})});
+    let j=await r.json().catch(()=>({}));
+    if(!r.ok)throw new Error(j.error||'No pudimos enviar el formulario.');
+    const {id,token}=j;
+    const todos=[];for(const k in subidas)for(const it of subidas[k].lista)todos.push([k,it.file]);
+    const total=todos.reduce((a,[,fl])=>a+fl.size,0)||1;let hecho=0;
+    for(const [i,[campo,file]] of todos.entries()){
+      progTxt.textContent=`Subiendo archivo ${i+1} de ${todos.length}…`;
+      r=await fetch(`/api/pedido/${encodeURIComponent(id)}/archivo?token=${token}&campo=${campo}&nombre=${encodeURIComponent(file.name)}`,{method:'PUT',headers:{'content-type':tipoDe(file)},body:file});
+      j=await r.json().catch(()=>({}));
+      if(!r.ok)throw new Error(`${file.name}: ${j.error||'no se pudo subir.'}`);
+      hecho+=file.size;barra.style.width=Math.max(3,Math.round(hecho/total*95))+'%';
+    }
+    progTxt.textContent='Terminando…';
+    r=await fetch(`/api/pedido/${encodeURIComponent(id)}/finalizar`,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({token})});
+    j=await r.json().catch(()=>({}));
+    if(!r.ok)throw new Error(j.error||'No pudimos terminar el envío.');
+    barra.style.width='100%';gracias();
+  }catch(e){
+    prog.hidden=true;enviarBtn.disabled=false;enviarBtn.textContent='Enviar material';
+    if(tsWidget!=null&&window.turnstile)turnstile.reset(tsWidget);
+    mostrar(e.message+' Si el problema sigue, escríbenos por Instagram.');
+  }
+}
+function mostrar(m){err.textContent=m;err.classList.add('si');err.scrollIntoView({behavior:'smooth',block:'center'})}
+f.addEventListener('submit',e=>{
+  e.preventDefault(); err.classList.remove('si');
+  f.querySelectorAll('.mal').forEach(x=>x.classList.remove('mal'));
+  let primero=null;
+  f.querySelectorAll('[required]').forEach(el=>{
+    const vacio=el.type==='checkbox'?!el.checked:el.type==='radio'?!f.querySelector(`[name="${el.name}"]:checked`):!el.value.trim();
+    const malo=vacio||(el.type==='email'&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim()))||(el.type==='url'&&el.value&&!/^https?:\/\//.test(el.value.trim()));
+    if(malo){(el.closest('.campo')||el.closest('.check'))?.classList.add('mal'); primero=primero||el}
+  });
+  for(const k in subidas){const s=subidas[k]; if(s.lista.length<s.min){s.c.classList.add('mal'); primero=primero||s.c.querySelector('.zona')}}
+  if(primero){mostrar('Faltan algunos datos: revisa los campos marcados en rojo.'); primero.focus({preventScroll:true}); return}
+  enviar();
+});
+})();
+</script>
+</body>
+</html>

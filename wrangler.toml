@@ -1,0 +1,7 @@
+name = "webs-bandas"
+pages_build_output_dir = "."
+compatibility_date = "2026-12-01"
+
+[[r2_buckets]]
+binding = "PEDIDOS"
+bucket_name = "webs-bandas-pedidos"
