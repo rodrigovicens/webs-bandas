@@ -18,4 +18,4 @@ Si `/api/config` no responde (por ejemplo, en la vista previa de Claude), la pá
   - `TURNSTILE_SITE_KEY` y `TURNSTILE_SECRET_KEY` (opcional): anti-bots.
 
 ## Probar en local
-`npx wrangler pages dev .` y abrir http://localhost:8788
+`npx wrangler pages dev` y abrir http://localhost:8788

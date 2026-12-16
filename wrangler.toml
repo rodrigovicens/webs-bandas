@@ -1,5 +1,5 @@
 name = "webs-bandas"
-pages_build_output_dir = "."
+pages_build_output_dir = "public"
 compatibility_date = "2026-12-01"
 
 [[r2_buckets]]
