@@ -14,7 +14,7 @@ Si `/api/config` no responde (por ejemplo, en la vista previa de Claude), la pá
 - Variables y secretos (Settings → Variables and secrets):
   - `RESEND_API_KEY` (secreto): para el aviso por correo. Sin ella, los pedidos se guardan igual pero no llega aviso.
   - `AVISO_DESTINO` (opcional): a quién llega el aviso. Por defecto rodrigo@v-sense.cl.
-  - `AVISO_REMITENTE` (opcional): por defecto `onboarding@resend.dev`, que solo envía al dueño de la cuenta de Resend.
+  - `AVISO_REMITENTE` (opcional): por defecto `avisos@avisos.v-sense.cl` (dominio verificado en Resend; DNS en DirectAdmin de v-sense.cl).
   - `TURNSTILE_SITE_KEY` y `TURNSTILE_SECRET_KEY` (opcional): anti-bots.
 
 ## Probar en local
